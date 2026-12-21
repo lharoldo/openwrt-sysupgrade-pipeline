@@ -1,0 +1,7 @@
+# Roteadores OpenWrt que a pipeline atualiza. Copie para routers.conf.
+# nome | ip | pasta em roteadores/ (sysupgrade.conf) | par (o OUTRO roteador — tem que estar vivo) | board esperado
+#
+# UM POR VEZ: a pipeline pega um lock e se recusa a mexer num roteador se o par estiver fora do ar,
+# sem internet ou tiver reiniciado há menos de 15 min. Ordem: o reserva primeiro, o principal depois.
+rt-reserva|192.168.1.2|rt-reserva|192.168.1.1|cudy,wr3000h-v1
+rt-principal|192.168.1.1|rt-principal|192.168.1.2|cudy,wr3000h-v1

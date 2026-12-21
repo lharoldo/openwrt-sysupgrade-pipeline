@@ -1,0 +1,51 @@
+
+━━━ [14:02:11] 1 PREFLIGHT — rt-reserva (192.168.1.2) ━━━
+  ✅ lock obtido (um roteador por vez)
+  ✅ board cudy,wr3000h-v1
+  ✅ par 192.168.1.1 vivo há 312h e com internet
+    Version-from: 25.12.0 r31002-0a1b2c3d4e
+    Version-to:   25.12.5 r31455-9f8e7d6c5b
+    ...
+    It is safe to proceed with an upgrade.
+  ✅ owut: 25.12.0 -> 25.12.5, seguro
+
+━━━ [14:02:19] 2 KEEP-LIST — /etc/sysupgrade.conf a partir de roteadores/rt-reserva/sysupgrade.conf ━━━
+  ✅ keep-list do roteador = repo
+  ✅ nenhum arquivo se perde no flash
+
+━━━ [14:02:24] 3 RETRATO — estado antes ━━━
+    world     61 linhas
+    rcd       38 linhas
+    rotas     14 linhas
+    portas    19 linhas
+    wg         4 linhas
+    crontab    6 linhas
+    hashes    27 linhas
+  ✅ retrato salvo
+
+━━━ [14:02:31] 4 BACKUP — sysupgrade -b ━━━
+  ✅ rt-reserva-pre-25.12.5-20261221-1402.tar.gz — 41 KB, 58 arquivos, em /mnt/nas/backup/routers
+
+━━━ [14:02:33] 5 FIRMWARE — owut download + verify (25.12.5) ━━━
+    Build succeeded in 74.2 s
+    Image saved: /tmp/firmware.bin
+    Verification of firmware file succeeded
+  ✅ imagem construída com os mesmos pacotes e verificada
+
+━━━ [14:04:02] 6 FLASH — owut install (mantém a configuração) ━━━
+  ✅ reiniciou (boot_id novo) e voltou
+  ✅ de volta em 25.12.5
+
+━━━ [14:08:47] 7 RECONCILIA — deixa igual ao retrato ━━━
+    - serviço reabilitado: `wan-failover`
+    - serviço reabilitado: `wg-extra`
+
+━━━ [14:08:58] 8 VERIFICA — antes x depois ━━━
+    tentativa 1: ainda faltando -> [wg] wg-extra  [rotas] 192.168.30.0/24 dev wg-extra
+  ✅ pacotes, serviços, links, rotas, portas, WireGuard, cron, sysctl e arquivos preservados
+    (conteúdo mudou desde o retrato, normal p/ log/estado: /etc/crontabs/root)
+    uci -	option packet_steering '1'
+  ⚠️  UCI: 1 linha(s) mudaram na migração — ver depois.txt
+  ✅ internet, DNS da LAN e o par 192.168.1.1 alcançáveis
+
+━━━ [14:09:41] FIM — **Resultado:** ⚠️ 25.12.0 -> 25.12.5, com avisos ━━━

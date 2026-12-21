@@ -1,0 +1,8 @@
+# segredos e configuração local
+.env
+*.env
+!.env.example
+routers.conf
+# execuções reais (relatórios e retratos da sua rede) — o exemplo saneado fica em exemplos/
+runs/
+*.tar.gz
